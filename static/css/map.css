@@ -498,23 +498,19 @@ body {
   display: none;
 }
 
-.region:hover {
-  filter: brightness(0.8);
+/* Tabbing onto a region is the keyboard's hover, so it looks the same. */
+.region:hover,
+.region:focus-visible {
+  filter: brightness(0.90);
   outline: none;
 }
 
-/* `.is-selected` = the region the info panel describes, kept marked
-   while the panel is open. Keyboard focus shares the look (plus a slight
-   scale) so mouse and keyboard selection match; listed after :hover so a
-   selected region doesn't change shade under the pointer. */
-.region.is-selected,
-.region:focus-visible {
-  filter: brightness(0.85);
+/* `.is-selected` = the region the info panel describes (opened by click,
+   tap or Enter), kept marked while the panel is open. Listed after hover
+   and focus so a selected region keeps its shade under the pointer. */
+.region.is-selected {
+  filter: brightness(0.80);
   outline: none;
-}
-
-.region:focus-visible {
-  transform: scale(1.03);
 }
 
 .region.visited {
