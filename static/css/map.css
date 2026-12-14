@@ -498,23 +498,23 @@ body {
   display: none;
 }
 
-/* `.is-selected` = the region the info panel describes; it keeps the
-   hover look while the panel is open, after the pointer has left it. */
-.region:hover,
-.region.is-selected {
-  filter: brightness(0.80);
+.region:hover {
+  filter: brightness(0.8);
+  outline: none;
+}
+
+/* `.is-selected` = the region the info panel describes, kept marked
+   while the panel is open. Keyboard focus shares the look (plus a slight
+   scale) so mouse and keyboard selection match; listed after :hover so a
+   selected region doesn't change shade under the pointer. */
+.region.is-selected,
+.region:focus-visible {
+  filter: brightness(0.85);
   outline: none;
 }
 
 .region:focus-visible {
   transform: scale(1.03);
-  filter: brightness(0.96);
-  outline: none;
-}
-
-.region:focus-visible {
-  stroke: var(--color-ink);
-  stroke-width: 1.25;
 }
 
 .region.visited {
