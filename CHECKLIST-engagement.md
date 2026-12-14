@@ -15,7 +15,8 @@ SP-20.
 ## Epic 3 — Engagement features
 
 ### SP-18: Region info popup
-**Status:** In Progress (SP-18.1, SP-18.2 done; SP-18.3 pending)
+**Status:** In Progress (SP-18.1, SP-18.2 done; SP-18.3 pending; SP-18.4
+next)
 **Description:** Clicking a region opens a popup with its name and a
 short Wikipedia description; scratching moves to a button inside the
 popup (user decision, 2026-11-03). Docked card on wide screens; on
@@ -82,6 +83,8 @@ and show the name only)
       clicking empty map, or `Esc` closes it
 - [x] The region the popup describes stays highlighted while it's open
       (countries and drill-down regions alike), and only that one
+- [x] Emoji flag before the title: the country's own flag, and for now
+      the country's flag on its regions too (region flags: SP-18.4)
 - [x] Keyboard: `Enter`/`Space` on a region opens it and moves focus
       inside; closing returns focus to the region
 - [x] Slide-in animates `transform` only; no slide under
@@ -125,6 +128,45 @@ fast.
       selection on mobile
 - [ ] Brief visual feedback on toggle (reduced-motion aware)
 - [ ] Verified on a phone
+
+### SP-18.4: Region flags
+**Status:** To Do — next up (user, 2026-12-14)
+**Blocked by:** SP-18.2's emoji flags (done)
+**Description:** Each subdivision shows its own flag in the popup instead
+of its country's. Countries keep the emoji flags SP-18.2 added. Regions
+that have a flag emoji use it. That is only `GB:ENG`, `GB:SCT` and
+`GB:WLS` (Unicode tag sequences). Every other region gets an SVG from
+Wikimedia Commons, downloaded once by an offline, developer-run import
+like SP-18.1 and committed. Nothing is fetched at runtime. Re-run only
+when a map gains regions or flags change.
+**Acceptance criteria:**
+- [ ] `python manage.py fetch_region_flags` reuses SP-18.1's id →
+      Wikidata mapping (and its overrides), reads each subdivision's
+      flag image (P41) and downloads the SVG, standard library only
+- [ ] Writes `static/flags/<CC>/<SUBDIV>.svg` plus a per-country
+      manifest (e.g. `static/data/flags/<CC>.json`) with each file's
+      licence, author and Commons source URL
+- [ ] Skips and reports regions with no P41 and files over a size cap
+      (start at ~50 KB; coats of arms can be 100 KB+), so they fall back
+      to the country emoji. Reports total size added
+- [ ] Overrides file for wrong or missing flags; overrides win
+- [ ] Popup shows the region SVG in place of the emoji (fixed size, same
+      height as the emoji, `alt=""` since the name follows). The three
+      UK emoji regions skip the image. Missing manifest or file → country
+      emoji, no error
+- [ ] Manifest lazy-loaded per country and cached, like descriptions
+- [ ] Credit line in the popup when a file's licence requires
+      attribution (CC BY / BY-SA); public-domain files show none
+- [ ] Tests for the P41 lookup, size cap, skip reporting and manifest
+      shape, with HTTP mocked
+- [ ] README documents how and when to re-run it; coverage noted here
+      when done
+- [ ] Verified in a browser (desktop + phone), including a fallback
+      region
+**Risks:**
+- Repo size: ~400 SVGs could add several MB without the cap.
+- Licences vary per file; the manifest must keep attribution accurate.
+- Northern Ireland (`GB:NIR`) has no official flag: expect a fallback.
 
 ### SP-19: Achievements stage 1 — computed badges
 **Status:** To Do

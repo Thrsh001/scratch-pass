@@ -148,6 +148,7 @@
 
   const panelEl = document.querySelector("[data-region-panel]");
   const panelTitleEl = panelEl && panelEl.querySelector("[data-region-panel-title]");
+  const panelFlagEl = panelEl && panelEl.querySelector("[data-region-panel-flag]");
   const panelExtractEl = panelEl && panelEl.querySelector("[data-region-panel-extract]");
   const panelSourceEl = panelEl && panelEl.querySelector("[data-region-panel-source]");
   const panelLinkEl = panelEl && panelEl.querySelector("[data-region-panel-link]");
@@ -387,6 +388,15 @@
     }
   }
 
+  // Emoji flag from the country part of the id: each letter maps to its
+  // Unicode regional indicator. Regions show their country's flag for now
+  // (their own flags are SP-18.4). Windows draws these as two letters.
+  function flagEmoji(code) {
+    const country = code.split(":")[0];
+    if (!/^[A-Z]{2}$/.test(country)) return "";
+    return String.fromCodePoint(...[...country].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+  }
+
   function renderPanelDescription(entry) {
     const hasEntry = Boolean(entry && entry.extract);
     panelExtractEl.textContent = hasEntry ? entry.extract : "";
@@ -402,6 +412,8 @@
     panelRegionEl = el;
     el.classList.add("is-selected");
     panelTitleEl.textContent = el.getAttribute("aria-label") || code;
+    panelFlagEl.textContent = flagEmoji(code);
+    setHidden(panelFlagEl, !panelFlagEl.textContent);
     renderPanelDescription(null);
     renderPanelAction();
     const wasHidden = panelEl.hasAttribute("hidden");

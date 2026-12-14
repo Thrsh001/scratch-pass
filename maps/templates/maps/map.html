@@ -42,7 +42,10 @@
     <section class="region-panel" role="dialog" aria-labelledby="region-panel-title"
              data-region-panel data-descriptions-url="{% get_static_prefix %}data/descriptions/" hidden>
       <button type="button" class="region-panel-close" data-region-panel-close aria-label="Close">&times;</button>
-      <h2 class="region-panel-title" id="region-panel-title" data-region-panel-title></h2>
+      <h2 class="region-panel-title" id="region-panel-title">
+        <span class="region-panel-flag" data-region-panel-flag aria-hidden="true"></span>
+        <span data-region-panel-title></span>
+      </h2>
       <p class="region-panel-extract" data-region-panel-extract hidden></p>
       <p class="region-panel-source" data-region-panel-source hidden>
         <a data-region-panel-link target="_blank" rel="noopener">Read more on Wikipedia</a>

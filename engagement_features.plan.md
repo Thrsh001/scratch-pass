@@ -123,6 +123,18 @@ or the browser:
 - English only for now; the file layout leaves room for
   `descriptions/<lang>/<CC>.json` later.
 
+### Flags (added 2026-12-14)
+
+- **Countries:** an emoji flag before the popup title, built in JS from
+  the ISO code (regional indicator symbols), with no assets. Windows
+  browsers show two letters instead of a flag. The user accepted this.
+- **Subdivisions (SP-18.4):** their own flag. England, Scotland and Wales
+  use their flag emoji. Every other region gets an SVG from Wikimedia
+  Commons (Wikidata P41), downloaded by an offline import like the
+  descriptions and committed with a licence/attribution manifest. Until
+  then, and wherever no flag is found, a region shows its country's
+  emoji.
+
 ## 2. Achievements — stage 1: computed badges (SP-19)
 
 Badges derived purely from the existing `visited_regions` list. No user
