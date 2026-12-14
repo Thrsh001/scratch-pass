@@ -102,7 +102,7 @@ first region. Verified in headless Chrome (desktop 1280×800 and a
 check on a real phone.
 **Fix (2026-12-14):** the opened region lost its highlight as soon as
 the pointer left it, because only `:hover`/`:focus-visible` styled it.
-The panel now puts an `.is-selected` class (dark outline, slight shade)
+The panel now puts an `.is-selected` class (the same shade as hover)
 on its region and moves it when the content swaps. Closing the panel,
 `Esc`, "Explore regions" and returning to world view all clear it.
 Verified in headless Chrome for countries (world view) and Italy's
