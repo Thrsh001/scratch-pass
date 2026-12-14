@@ -502,13 +502,13 @@ body {
    hover look while the panel is open, after the pointer has left it. */
 .region:hover,
 .region.is-selected {
-  filter: brightness(0.96);
+  filter: brightness(0.80);
   outline: none;
 }
 
 .region:focus-visible {
   transform: scale(1.03);
-  filter: brightness(0.96);
+  filter: brightness(0.80);
   outline: none;
 }
 
