@@ -80,6 +80,8 @@ and show the name only)
       question 1, from the same element via a CSS media query
 - [x] Non-modal: clicking another region swaps content; close button,
       clicking empty map, or `Esc` closes it
+- [x] The region the popup describes stays highlighted while it's open
+      (countries and drill-down regions alike), and only that one
 - [x] Keyboard: `Enter`/`Space` on a region opens it and moves focus
       inside; closing returns focus to the region
 - [x] Slide-in animates `transform` only; no slide under
@@ -98,6 +100,13 @@ letterboxed map, often including the region just tapped. Choosing
 first region. Verified in headless Chrome (desktop 1280×800 and a
 390×844 touch phone viewport, both motion settings). It still needs a
 check on a real phone.
+**Fix (2026-12-14):** the opened region lost its highlight as soon as
+the pointer left it, because only `:hover`/`:focus-visible` styled it.
+The panel now puts an `.is-selected` class (dark outline, slight shade)
+on its region and moves it when the content swaps. Closing the panel,
+`Esc`, "Explore regions" and returning to world view all clear it.
+Verified in headless Chrome for countries (world view) and Italy's
+regions.
 **Risks:**
 - Scratching now takes two clicks instead of one — see SP-18.3 for
   phones.

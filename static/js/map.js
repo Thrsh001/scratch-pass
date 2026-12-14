@@ -398,7 +398,9 @@
   function openPanel(el, { moveFocus = false } = {}) {
     if (!panelEl) return;
     const code = el.dataset.region;
+    if (panelRegionEl) panelRegionEl.classList.remove("is-selected");
     panelRegionEl = el;
+    el.classList.add("is-selected");
     panelTitleEl.textContent = el.getAttribute("aria-label") || code;
     renderPanelDescription(null);
     renderPanelAction();
@@ -423,6 +425,7 @@
     if (!panelEl || !panelRegionEl) return;
     const regionEl = panelRegionEl;
     const hadFocus = panelEl.contains(document.activeElement);
+    regionEl.classList.remove("is-selected");
     panelRegionEl = null;
     setHidden(panelEl, true);
     document.body.classList.remove("region-panel-open");

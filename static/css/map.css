@@ -518,6 +518,15 @@ body {
   fill: var(--color-visited);
 }
 
+/* The region the info panel describes stays marked while the panel is
+   open, so it's clear which one the panel is about once the pointer
+   leaves it (hover) or focus moves into the panel. */
+.region.is-selected {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  filter: brightness(0.92);
+}
+
 /* Drill-down (redefined): every region outside the country being explored
    dims and goes inert — map.js also drops tabindex to -1 alongside this,
    so a dimmed region is unreachable by mouse, touch, and keyboard alike.
