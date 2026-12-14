@@ -508,7 +508,7 @@ body {
 
 .region:focus-visible {
   transform: scale(1.03);
-  filter: brightness(0.80);
+  filter: brightness(0.96);
   outline: none;
 }
 
